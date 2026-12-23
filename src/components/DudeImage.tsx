@@ -15,7 +15,7 @@ export default function DudeImage() {
   }, []);
 
   return (
-      <div className="w-full lg:w-auto flex justify-center mt-10 mb-[-2rem] sm:mb-0 lg:mt-0 lg:fixed lg:bottom-0 lg:-right-[1rem] lg:z-0">
+      <div className="w-full lg:w-auto flex justify-center mt-10 -mb-8 sm:mb-0 lg:mt-0 lg:fixed lg:bottom-0 lg:-right-4 lg:z-0">
         
         <img 
           className="w-[95%] sm:w-[80%] md:w-[70vw] lg:w-[55vw] max-w-none object-contain block origin-bottom-right" 

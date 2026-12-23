@@ -25,7 +25,7 @@ export default function Footer() {
         
         <button
           onClick={handleCopyEmail}
-          className="font-upheaval text-[var(--yellow,yellow)] hover:text-white transition-colors text-xs tracking-[0.15em] cursor-pointer active:scale-95 duration-100 py-1.5 sm:py-0 px-3 w-full sm:w-auto text-center"
+          className="font-upheaval text-(--yellow,yellow) hover:text-white transition-colors text-xs tracking-[0.15em] cursor-pointer active:scale-95 duration-100 py-1.5 sm:py-0 px-3 w-full sm:w-auto text-center"
         >
           {copied ? 'COPIED!' : 'hertzlenin.miscreola@gmail.com'}
         </button>
@@ -37,7 +37,7 @@ export default function Footer() {
             href="https://github.com/Lenicon"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-upheaval text-[var(--yellow,yellow)] hover:text-white transition-colors text-xs tracking-[0.15em] py-1 px-2 text-center"
+            className="font-upheaval text-(--yellow,yellow) hover:text-white transition-colors text-xs tracking-[0.15em] py-1 px-2 text-center"
           >
             GITHUB
           </a>
@@ -49,7 +49,7 @@ export default function Footer() {
             href="https://lenicon.itch.io/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-upheaval text-[var(--yellow,yellow)] hover:text-white transition-colors text-xs tracking-[0.15em] py-1 px-2 text-center"
+            className="font-upheaval text-(--yellow,yellow) hover:text-white transition-colors text-xs tracking-[0.15em] py-1 px-2 text-center"
           >
             ITCH.IO
           </a>
