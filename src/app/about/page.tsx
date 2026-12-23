@@ -1,6 +1,6 @@
 import DudeImage from "@/components/DudeImage";
 import TransitionLink from "@/components/TransitionLink";
-import { yearsFrom, getAge, isBirthday, isAprilFools, isChristmas, isHalloween } from "@/lib/utils";
+import { yearsFrom, getAge } from "@/lib/utils";
 import Link from "next/link";
 
 
