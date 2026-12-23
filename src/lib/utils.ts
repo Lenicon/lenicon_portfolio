@@ -150,3 +150,7 @@ export const isHalloween = (): boolean => {
 export const isNewYear = (): boolean => {
   return isDateRange(0, 1, 0, 1);
 }
+
+export const isEvent = (): boolean => {
+  return isBirthday() || isChristmas() || isAprilFools() || isHalloween() || isNewYear();
+}

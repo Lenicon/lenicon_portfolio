@@ -8,13 +8,11 @@ import { Center, useGLTF } from '@react-three/drei';
 function Scene({ isHovered }:{ isHovered: boolean }) {
   const meshRef = useRef<THREE.Group>(null);
   
-  // 1. Fetch the globally cached GLTF asset
   const { scene: cachedScene } = useGLTF('/models/icon-sphere.glb'); 
   const globalMouseRef = useRef({ x: 0, y: 0 });
 
-  // 2. Isolate and modify the model safely for *this lifecycle mount only*
   const { scene, materialsToDispose } = useMemo(() => {
-    const clonedScene = cachedScene.clone(true); // Deep clone hierarchy
+    const clonedScene = cachedScene.clone(true);
     const newMaterials: THREE.Material[] = [];
 
     clonedScene.traverse((child) => {
@@ -41,7 +39,7 @@ function Scene({ isHovered }:{ isHovered: boolean }) {
             side: standardMat.side,
           });
 
-          newMaterials.push(basicMat); // Keep a paper trail for garbage collection
+          newMaterials.push(basicMat);
           return basicMat;
         });
 
@@ -62,7 +60,6 @@ function Scene({ isHovered }:{ isHovered: boolean }) {
     
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
-      // Clean up VRAM allocations when navigating away from the page
       materialsToDispose.forEach((material) => material.dispose());
     };
   }, [materialsToDispose]);

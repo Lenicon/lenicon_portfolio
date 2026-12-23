@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --breakpoint-xs: 30rem; /* 480px */
+}
+
 :root {
   --background: #100b27;
   --foreground: #fff;

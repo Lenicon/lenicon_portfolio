@@ -8,6 +8,8 @@ import { Center, useGLTF } from '@react-three/drei';
 function LaptopScene({ isHovered }: { isHovered: boolean }) {
   const { scene: cachedScene } = useGLTF('/models/laptop.glb');
   
+  const elapsedRef = useRef(0);
+
   const { scene, materialsToDispose } = useMemo(() => {
     const clonedScene = cachedScene.clone(true);
     const newMaterials: THREE.Material[] = [];
@@ -58,10 +60,11 @@ function LaptopScene({ isHovered }: { isHovered: boolean }) {
     };
   }, [scene, materialsToDispose]);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (delta > 0.1) return;
 
-    const time = state.clock.getElapsedTime();
+    elapsedRef.current += delta;
+    const time = elapsedRef.current;
 
     if (tumbleRef.current) {
       if (!isHovered) {

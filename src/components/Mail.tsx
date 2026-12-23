@@ -12,6 +12,7 @@ function MailScene({ isHovered }: { isHovered: boolean }) {
   const paperRef = useRef<THREE.Object3D | null>(null);
   const tumbleRef = useRef<THREE.Group>(null);
   const continuousYRef = useRef(0);
+  const elapsedRef = useRef(0);
 
   const { scene, materialsToDispose } = useMemo(() => {
     const clonedScene = cachedScene.clone(true);
@@ -60,10 +61,11 @@ function MailScene({ isHovered }: { isHovered: boolean }) {
     };
   }, [scene, materialsToDispose]);
 
-  useFrame((state, delta) => {
+  useFrame((_state, delta) => {
     if (delta > 0.1) return;
 
-    const time = state.clock.getElapsedTime();
+    elapsedRef.current += delta;
+    const time = elapsedRef.current;
 
     if (tumbleRef.current) {
       if (!isHovered) {
